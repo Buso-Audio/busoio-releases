@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSOIO Release Notes</title>
+<meta name="description" content="What changed in every release of BUSOIO, the touch software for the Buso Audio Pilot, on macOS and Windows.">
+<!-- Only this site and the GitHub API. Release notes are rendered as text, never as script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151515">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buso Audio">
+<meta property="og:title" content="BUSOIO Release Notes">
+<meta property="og:description" content="What changed in every release of BUSOIO, on macOS and Windows.">
+<meta property="og:image" content="https://releases.busoaudio.com/img/busoio-release-header.jpg">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="pagehead">
+    <img class="mark" src="img/busoio-mark.png" alt="" width="40" height="40">
+    <h1>BUSOIO Release Notes</h1>
+  </header>
+
+  <div class="hero">
+    <img src="img/busoio-release-header.jpg" width="2000" height="690" fetchpriority="high"
+         alt="Two Pilots on a Buso Audio workstation in a studio">
+    <div class="grade"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <main>
+    <section class="index" aria-label="Versions">
+      <table>
+        <thead><tr><th scope="col">Version</th><th scope="col">Release date</th></tr></thead>
+        <tbody id="versions">
+          <tr class="status"><td colspan="2">Loading releases…</td></tr>
+        </tbody>
+      </table>
+      <button class="showmore" id="showmore" type="button" aria-expanded="false" hidden>Show older versions</button>
+      <p class="source" id="source" hidden></p>
+    </section>
+
+    <section class="releases" id="releases" aria-label="Release notes"></section>
+
+    <noscript>
+      <p class="fallback">This page needs JavaScript to list the releases. They are also on GitHub:
+        <a href="https://github.com/Buso-Audio/BUSOIO-Release/releases">macOS</a> and
+        <a href="https://github.com/Buso-Audio/busoio-releases/releases">Windows</a>.</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <span>BUSOIO · <a href="https://busoaudio.com">Buso Audio</a></span>
+    <nav aria-label="Buso Audio">
+      <a href="https://busoaudio.com/products/pilot">Pilot</a>
+      <a href="https://support.busoaudio.com">Support</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

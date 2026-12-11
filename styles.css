@@ -1,0 +1,196 @@
+/* BUSOIO release notes.
+   Tokens read off busoaudio.com (its color-inverse scheme): #151515 paper,
+   white ink, Helvetica, headings at weight 400 with -0.0144em tracking. */
+
+:root {
+  --paper: #151515;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.78);   /* body text */
+  --ink-3: rgba(255, 255, 255, 0.58);   /* dates, labels, meta: still 5:1 on the paper */
+  --dot: rgba(255, 255, 255, 0.3);      /* decoration only */
+  --rule: rgba(255, 255, 255, 0.14);
+  --row: rgba(255, 255, 255, 0.08);
+  --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+html.jump { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 400 16px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 400; letter-spacing: -0.0144em; color: var(--ink); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- title ---------- */
+
+.pagehead { display: flex; align-items: center; gap: 13px; padding: 54px 0 26px; }
+/* the Buso head at the same proportion to the type as the logo on busoaudio.com */
+.pagehead .mark { display: block; flex: none; width: auto; height: 40px; }
+.pagehead h1 { font-size: 26px; }
+
+/* ---------- header image ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 2000 / 690;
+  background: #1a1a1a;
+}
+.hero img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+/* settles the photograph into the page: warms the shadows, darkens the edges */
+.hero .grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(75% 130% at 16% 44%, rgba(255, 170, 100, 0.10) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(21, 21, 21, 0.18) 0%, transparent 28%, rgba(21, 21, 21, 0.30) 100%);
+}
+.hero .vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(118% 100% at 50% 50%, transparent 54%, rgba(21, 21, 21, 0.6) 88%, rgba(21, 21, 21, 0.95) 100%);
+}
+
+/* ---------- version table ---------- */
+
+.index { padding-top: 40px; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 14px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: left;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+th:first-child { border-radius: 8px 0 0 8px; }
+th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+td { padding: 15px 12px; border-bottom: 1px solid var(--row); font-size: 15px; }
+td:last-child { text-align: right; color: var(--ink-3); white-space: nowrap; }
+td a { color: var(--ink); text-decoration: none; }
+td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+tr.status td { text-align: left; color: var(--ink-3); }
+
+/* version and badge: when a long name pushes the badge onto its own line,
+   it lines up under the name instead of keeping an indent */
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.showmore {
+  display: block;
+  margin: 26px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font: 400 12px var(--font); letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer;
+}
+.showmore:hover { color: var(--ink); }
+
+.source, .fallback { margin: 18px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-3); }
+.fallback a, .source a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---------- one section per release ---------- */
+
+.releases { padding: 56px 0 72px; }
+.releases:empty { padding: 36px 0 0; }
+
+.rel { padding: 38px 0; border-top: 1px solid var(--rule); }
+.rel h2 { font-size: 24px; }
+.rel .date { margin: 6px 0 0; font-size: 14px; color: var(--ink-3); }
+
+.notes h3 {
+  margin: 28px 0 12px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.notes p { margin: 18px 0 0; }
+.notes ul, .notes ol { margin: 0; padding: 0; list-style: none; }
+.notes p + ul, .notes p + ol { margin-top: 12px; }
+.notes li { position: relative; padding: 0 0 11px 20px; }
+.notes ul > li::before {
+  content: "";
+  position: absolute; left: 2px; top: 11px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--dot);
+}
+.notes ol { counter-reset: n; }
+.notes ol > li::before {
+  counter-increment: n; content: counter(n) ".";
+  position: absolute; left: 0; color: var(--ink-3);
+}
+.notes strong { color: var(--ink); font-weight: 600; }
+.notes code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  font: 0.88em var(--mono);
+}
+.notes a { color: var(--ink); text-underline-offset: 3px; }
+
+.rel .dl { margin: 22px 0 0; font-size: 14.5px; color: var(--ink-3); }
+.rel .dl a { color: var(--ink); text-underline-offset: 4px; }
+.rel .dl .file { white-space: nowrap; }
+
+/* ---------- footer ---------- */
+
+footer {
+  display: flex; flex-wrap: wrap; gap: 8px 20px;
+  padding: 30px 0 56px;
+  border-top: 1px solid var(--rule);
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+footer > span { flex: 1; }
+footer a { color: var(--ink-3); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+footer nav { display: flex; gap: 20px; }
+
+/* ---------- phone ---------- */
+
+@media (max-width: 620px) {
+  .wrap { padding: 0 18px; }
+  .pagehead { gap: 11px; padding: 34px 0 20px; }
+  .pagehead .mark { height: 34px; }
+  .pagehead h1 { font-size: 22px; }
+  .hero { aspect-ratio: 3 / 2; border-radius: 10px; }
+  .index { padding-top: 28px; }
+  th { padding: 12px 10px; }
+  td { padding: 13px 10px; font-size: 14.5px; }
+  .name { column-gap: 8px; }
+  .releases { padding: 40px 0 56px; }
+  .rel { padding: 32px 0; }
+  .rel h2 { font-size: 21px; }
+}

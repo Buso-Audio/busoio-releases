@@ -1,0 +1,370 @@
+{
+ "generated": "2026-12-11T13:04:35Z",
+ "repos": {
+  "Buso-Audio/BUSOIO-Release": [
+   {
+    "tag_name": "v2.3.3",
+    "name": "BUSOIO Core v2.3.3",
+    "published_at": "2026-10-28T14:04:03Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.3.3 (build 22)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.3.3",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3285014,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.3.3/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.3.2",
+    "name": "BUSOIO Core v2.3.2",
+    "published_at": "2026-09-18T09:04:59Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.3.2 (build 21)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.3.2",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3244141,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.3.2/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.3.1",
+    "name": "BUSOIO Core v2.3.1",
+    "published_at": "2026-09-15T15:33:16Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.3.1 (build 20)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.3.1",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3221122,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.3.1/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.3.0",
+    "name": "BUSOIO Core v2.3.0",
+    "published_at": "2026-09-15T13:18:16Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.3.0 (build 18)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.3.0",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3219370,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.3.0/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.2.0",
+    "name": "BUSOIO Core v2.2.0",
+    "published_at": "2026-07-01T16:12:38Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.2.0 (build 16)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.2.0",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3216586,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.2.0/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.1.2",
+    "name": "BUSOIO Core v2.1.2",
+    "published_at": "2026-06-08T19:46:07Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.1.2 (build 8)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.1.2",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3195710,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.1.2/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.1.1",
+    "name": "BUSOIO Core v2.1.1",
+    "published_at": "2026-06-02T10:09:16Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.1.1 (build 14)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.1.1",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3170621,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.1.1/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.1.0",
+    "name": "BUSOIO Core v2.1.0",
+    "published_at": "2026-06-01T17:53:19Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.1.0 (build 13)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.1.0",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3149097,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.1.0/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.0.4",
+    "name": "BUSOIO Core v2.0.4",
+    "published_at": "2026-05-11T15:30:56Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.0.4 (build 12)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.0.4",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3117131,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.0.4/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.0.3",
+    "name": "BUSOIO Core v2.0.3",
+    "published_at": "2026-05-06T07:18:42Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.0.3 (build 11)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.0.3",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3109056,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.0.3/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.0.2",
+    "name": "BUSOIO Core v2.0.2",
+    "published_at": "2026-04-22T20:17:08Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.0.2 (build 10)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.0.2",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3070766,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.0.2/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.0.1",
+    "name": "BUSOIO Core v2.0.1",
+    "published_at": "2026-04-21T12:34:58Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.0.1 (build 9)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.0.1",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3055655,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.0.1/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v2.0.0",
+    "name": "BUSOIO Core v2.0.0",
+    "published_at": "2026-04-21T11:58:10Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 2.0.0 (build 8)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v2.0.0",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 3055944,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v2.0.0/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.04.2",
+    "name": "BUSOIO Core v1.04.2",
+    "published_at": "2026-03-04T16:52:45Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.04.2 (build 7)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.04.2",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2973123,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.04.2/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.04.1",
+    "name": "BUSOIO Core v1.04.1",
+    "published_at": "2026-03-04T16:34:22Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.04.1 (build 6)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.04.1",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2972292,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.04.1/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.04",
+    "name": "BUSOIO Core v1.04",
+    "published_at": "2026-03-04T13:03:44Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.04 (build 5)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.04",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2971902,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.04/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.03",
+    "name": "BUSOIO Core v1.03",
+    "published_at": "2026-03-03T09:41:19Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.03 (build 4)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.03",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2921738,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.03/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.02",
+    "name": "BUSOIO Core v1.02",
+    "published_at": "2026-02-28T14:27:26Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.02 (build 3)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.02",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2921227,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.02/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.0",
+    "name": "BUSOIO Core v1.0",
+    "published_at": "2026-02-26T12:31:03Z",
+    "draft": false,
+    "prerelease": true,
+    "body": "",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.0",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2877326,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.0/BUSOIO_CORE.dmg"
+     }
+    ]
+   },
+   {
+    "tag_name": "v1.01",
+    "name": "BUSOIO Core v1.01",
+    "published_at": "2026-02-26T16:55:47Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "BUSOIO Core 1.01 (build 2)",
+    "html_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/tag/v1.01",
+    "assets": [
+     {
+      "name": "BUSOIO_CORE.dmg",
+      "size": 2882627,
+      "browser_download_url": "https://github.com/Buso-Audio/BUSOIO-Release/releases/download/v1.01/BUSOIO_CORE.dmg"
+     }
+    ]
+   }
+  ],
+  "Buso-Audio/busoio-releases": [
+   {
+    "tag_name": "v0.1.15",
+    "name": "BUSOIO 0.1.15",
+    "published_at": "2026-12-09T12:41:08Z",
+    "draft": false,
+    "prerelease": false,
+    "body": "",
+    "html_url": "https://github.com/Buso-Audio/busoio-releases/releases/tag/v0.1.15",
+    "assets": [
+     {
+      "name": "BUSOIO-0.1.15-delta.nupkg",
+      "size": 606073,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-0.1.15-delta.nupkg"
+     },
+     {
+      "name": "BUSOIO-0.1.15-full.nupkg",
+      "size": 117157541,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-0.1.15-full.nupkg"
+     },
+     {
+      "name": "BUSOIO-win-Portable.zip",
+      "size": 117073818,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-win-Portable.zip"
+     },
+     {
+      "name": "BUSOIO-win-Setup.exe",
+      "size": 121827784,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-win-Setup.exe"
+     },
+     {
+      "name": "RELEASES",
+      "size": 78,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/RELEASES"
+     },
+     {
+      "name": "releases.win.json",
+      "size": 485,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/releases.win.json"
+     }
+    ]
+   }
+  ]
+ }
+}
