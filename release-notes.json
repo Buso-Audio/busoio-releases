@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T13:04:35Z",
+ "generated": "2026-12-11T16:01:02Z",
  "repos": {
   "Buso-Audio/BUSOIO-Release": [
    {
@@ -325,43 +325,43 @@
   ],
   "Buso-Audio/busoio-releases": [
    {
-    "tag_name": "v0.1.15",
-    "name": "BUSOIO 0.1.15",
-    "published_at": "2026-12-09T12:41:08Z",
+    "tag_name": "v0.1.16",
+    "name": "BUSOIO 0.1.16",
+    "published_at": "2026-12-11T14:32:42Z",
     "draft": false,
     "prerelease": false,
     "body": "",
-    "html_url": "https://github.com/Buso-Audio/busoio-releases/releases/tag/v0.1.15",
+    "html_url": "https://github.com/Buso-Audio/busoio-releases/releases/tag/v0.1.16",
     "assets": [
      {
-      "name": "BUSOIO-0.1.15-delta.nupkg",
-      "size": 606073,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-0.1.15-delta.nupkg"
+      "name": "BUSOIO-0.1.16-delta.nupkg",
+      "size": 671276,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/BUSOIO-0.1.16-delta.nupkg"
      },
      {
-      "name": "BUSOIO-0.1.15-full.nupkg",
-      "size": 117157541,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-0.1.15-full.nupkg"
+      "name": "BUSOIO-0.1.16-full.nupkg",
+      "size": 117178146,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/BUSOIO-0.1.16-full.nupkg"
      },
      {
       "name": "BUSOIO-win-Portable.zip",
-      "size": 117073818,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-win-Portable.zip"
+      "size": 117094424,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/BUSOIO-win-Portable.zip"
      },
      {
       "name": "BUSOIO-win-Setup.exe",
-      "size": 121827784,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/BUSOIO-win-Setup.exe"
+      "size": 121848392,
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/BUSOIO-win-Setup.exe"
      },
      {
       "name": "RELEASES",
       "size": 78,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/RELEASES"
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/RELEASES"
      },
      {
       "name": "releases.win.json",
       "size": 485,
-      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.15/releases.win.json"
+      "browser_download_url": "https://github.com/Buso-Audio/busoio-releases/releases/download/v0.1.16/releases.win.json"
      }
     ]
    }
