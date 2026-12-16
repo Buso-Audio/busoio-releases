@@ -1,0 +1,144 @@
+{
+  "schema": 6,
+  "generated": "2026-12-16",
+  "driverVersion": "0.1.17",
+  "tiers": [
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "summary": "Touch control for mixer and plug-in controls",
+      "description": "Advanced includes Enhanced touch support and adds BUSOIO handling for supported mixer and plug-in controls, such as faders and knobs.",
+      "features": [
+        {
+          "title": "Mixer controls",
+          "detail": "Touch and drag supported mixer controls, including faders."
+        },
+        {
+          "title": "Plug-in controls",
+          "detail": "Adjust supported plug-in controls by touch."
+        }
+      ]
+    },
+    {
+      "id": "enhanced",
+      "label": "Enhanced",
+      "summary": "Gestures tuned to the app",
+      "description": "Enhanced includes Basic touch and adds gestures adapted by BUSOIO to the application, such as scrolling or zooming in supported views.",
+      "features": [
+        {
+          "title": "Two-finger scrolling",
+          "detail": "Use two fingers to scroll in supported views."
+        },
+        {
+          "title": "Pinch to zoom",
+          "detail": "Use a pinch gesture to zoom in supported views."
+        }
+      ]
+    },
+    {
+      "id": "basic",
+      "label": "Basic",
+      "summary": "Standard Windows touch",
+      "universal": true,
+      "description": "Basic touch is available in every application on your PC through Windows; the actions available depend on the application.",
+      "features": [
+        {
+          "title": "Standard touch",
+          "detail": "Tap, drag and use other touch actions where supported by Windows and the application."
+        }
+      ]
+    }
+  ],
+  "daws": [
+    {
+      "key": "ProTools",
+      "name": "Pro Tools",
+      "vendor": "Avid",
+      "category": "daw",
+      "tier": "advanced",
+      "note": null,
+      "controls": [
+        {
+          "title": "Mixer controls",
+          "detail": "Drag multiple supported mixer controls simultaneously, one finger per control."
+        },
+        {
+          "title": "Plug-in controls",
+          "detail": "Drag multiple supported plug-in controls simultaneously, one finger per control."
+        },
+        {
+          "title": "Two-finger scrolling",
+          "detail": "Scroll horizontally or vertically in supported views with two fingers."
+        },
+        {
+          "title": "Pinch to zoom",
+          "detail": "Pinch horizontally to zoom the timeline or vertically to change track height in supported views."
+        },
+        {
+          "title": "Everyday touch",
+          "detail": "Tap, double tap, drag and hold for a right-click in supported areas."
+        }
+      ]
+    },
+    {
+      "key": "AbletonLive",
+      "name": "Ableton Live",
+      "vendor": "Ableton",
+      "category": "daw",
+      "tier": "advanced",
+      "note": null,
+      "controls": [
+        {
+          "title": "Multi-fader control",
+          "detail": "Move multiple supported channel faders together, one finger per fader."
+        },
+        {
+          "title": "Multi-parameter control",
+          "detail": "Adjust multiple supported knobs, pans, sends and device parameters at once, one finger per control."
+        },
+        {
+          "title": "Faders and devices together",
+          "detail": "Move a supported fader while adjusting a supported device parameter or send with another finger."
+        },
+        {
+          "title": "Pinch to zoom",
+          "detail": "Pinch vertically to change track height in supported views."
+        },
+        {
+          "title": "Everyday touch",
+          "detail": "Tap, double tap, drag and hold for a right-click in supported areas."
+        }
+      ]
+    },
+    {
+      "key": "Cubase",
+      "name": "Cubase",
+      "vendor": "Steinberg",
+      "category": "daw",
+      "tier": "advanced",
+      "note": null,
+      "controls": [
+        {
+          "title": "Multi-fader control",
+          "detail": "Move multiple supported channel faders together, one finger per fader."
+        },
+        {
+          "title": "Multi-parameter control",
+          "detail": "Adjust multiple supported mixer controls at once, one finger per control."
+        },
+        {
+          "title": "Two-finger scrolling",
+          "detail": "Scroll horizontally or vertically in supported views with two fingers."
+        },
+        {
+          "title": "Pinch to zoom",
+          "detail": "Pinch vertically to zoom in supported views."
+        },
+        {
+          "title": "Everyday touch",
+          "detail": "Tap, drag and double tap in supported areas."
+        }
+      ]
+    }
+  ]
+}
