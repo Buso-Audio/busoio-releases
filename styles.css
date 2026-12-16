@@ -131,7 +131,7 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .rel h2 { font-size: 24px; }
 .rel .date { margin: 6px 0 0; font-size: 14px; color: var(--ink-3); }
 
-.notes h3 {
+.notes h3, .apps h3 {
   margin: 28px 0 12px;
   font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-3);
@@ -164,6 +164,82 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .rel .dl a { color: var(--ink); text-underline-offset: 4px; }
 .rel .dl .file { white-space: nowrap; }
 
+/* ---------- supported apps, in the newest release of each platform ---------- */
+
+.tiers { border-top: 1px solid var(--row); }
+.tier {
+  --tier: var(--ink-3);
+  display: grid; grid-template-columns: 180px 1fr; gap: 10px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--row);
+}
+/* the tier colours of busoaudio.com */
+.tier[data-tier="advanced"] { --tier: #4cc38a; }
+.tier[data-tier="enhanced"] { --tier: #6fa8e8; }
+.tier[data-tier="basic"] { --tier: rgba(255, 255, 255, 0.5); }
+
+.level h4 {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0;
+  font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink);
+}
+.level h4::before {
+  content: ""; flex: none;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--tier);
+}
+.level p { margin: 2px 0 0 17px; font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
+
+.tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags button {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin: 0; padding: 6px 12px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: 400 14px/1.2 var(--font);
+  cursor: pointer;
+}
+/* a chevron that turns up while the details show */
+.tags button::after {
+  content: ""; flex: none;
+  width: 5px; height: 5px;
+  border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3);
+  transform: translateY(-2px) rotate(45deg);
+}
+.tags button:hover { border-color: var(--tier); }
+.tags button[aria-expanded="true"] { border-color: var(--tier); background: rgba(255, 255, 255, 0.1); }
+.tags button[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.tags button:focus-visible { border-radius: 999px; }
+.tags .every { border-color: var(--tier); font-weight: 600; }
+
+.panel {
+  grid-column: 2;
+  padding: 14px 18px 16px;
+  border-left: 3px solid var(--tier); border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px; line-height: 1.45;
+}
+.panel p { margin: 0; }
+.panel .who strong { color: var(--ink); font-weight: 600; }
+.panel .who span { color: var(--ink-3); }
+.panel .about { margin-top: 4px; }
+.controls {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 26px;
+  margin: 12px 0 0; padding: 0; list-style: none;
+}
+.controls li { position: relative; padding-left: 15px; }
+.controls li::before {
+  content: "";
+  position: absolute; left: 1px; top: 8px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--tier);
+}
+.controls strong { display: block; color: var(--ink); font-weight: 600; }
+.panel .note { margin-top: 12px; color: var(--ink-3); }
+
+.apps .updated { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
 /* ---------- footer ---------- */
 
 footer {
@@ -193,4 +269,7 @@ footer nav { display: flex; gap: 20px; }
   .releases { padding: 40px 0 56px; }
   .rel { padding: 32px 0; }
   .rel h2 { font-size: 21px; }
+  .tier { grid-template-columns: 1fr; padding: 14px 0; }
+  .tags button { padding: 8px 13px; }
+  .panel { grid-column: 1; padding: 12px 14px 14px; }
 }

@@ -18,6 +18,11 @@
  * - Release bodies are Markdown, turned into HTML by the small renderer at the
  *   bottom. It escapes everything first and only ever emits a fixed set of
  *   tags, so a release body can't inject markup or script.
+ * - Supported apps. The newest release of each platform also shows "Works
+ *   with your software", read from the same daw-support.json as busoaudio.com,
+ *   so the two always list the same apps. The file holds only the current
+ *   list, not one per release, so older releases show none. A file that can't
+ *   be read leaves its platform without a list, and nothing else changes.
  */
 'use strict';
 
@@ -29,6 +34,8 @@
       installer: /\.dmg$/i,
       requires: 'macOS 13 or later',
       megabyte: 1000 * 1000,     // as Finder counts, so the size matches the download
+      appList: 'https://raw.githubusercontent.com/Buso-Audio/BUSOIO-Release/main/daw-support.json',
+      everyApp: 'Every Mac application',
     },
     {
       platform: 'Windows',
@@ -36,6 +43,8 @@
       installer: /-Setup\.exe$/i,
       requires: 'Windows 10 or later, 64-bit',
       megabyte: 1024 * 1024,     // as Explorer (and GitHub) count
+      appList: 'https://raw.githubusercontent.com/Buso-Audio/busoio-releases/main/daw-support.json',
+      everyApp: 'Every Windows application',
     },
   ];
 
@@ -53,6 +62,7 @@
   // ---------------------------------------------------------------- loading
 
   async function main() {
+    const appLists = SOURCES.map((src) => loadAppList(src));   // at the same time as the releases
     const results = await Promise.all(SOURCES.map((src) => load(src).catch(() => null)));
     if (results.every((res) => res === null)) {
       renderFailure();
@@ -77,8 +87,16 @@
     document.documentElement.dataset.releaseSources =
       results.map((res, i) => `${SOURCES[i].platform}:${res ? res.from : 'failed'}`).join(' ');
 
-    render(releases);
+    const newest = render(releases);
     if (asOf) showAsOf(asOf);
+
+    // The releases don't wait for the lists, but the jump to a linked version
+    // does: a list added above that version afterwards would push it down.
+    // The lists usually arrive with the releases.
+    (await Promise.all(appLists)).forEach((data, i) => {
+      const section = newest.get(SOURCES[i].platform);
+      if (data && section) showAppList(section, SOURCES[i], data);
+    });
     revealHash(true);
   }
 
@@ -178,6 +196,29 @@
     }
   }
 
+  // A platform's supported-apps list, or null when there is none to show: the
+  // file isn't published yet (404), can't be reached, or lacks the tiers and
+  // daws lists that busoaudio.com needs too.
+  async function loadAppList(src) {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), TIMEOUT);
+    try {
+      const res = await fetch(src.appList, { signal: abort.signal });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`answered ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.tiers) || !Array.isArray(data.daws)) {
+        throw new Error('no tiers or daws list');
+      }
+      return data;
+    } catch (err) {
+      console.warn(`BUSOIO release notes: ${src.appList}: ${err.message}`);
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // A GitHub release as the page shows it, or null for one it doesn't show:
   // drafts, pre-releases (betas for testers), and anything malformed.
   function toRelease(src, raw) {
@@ -203,21 +244,21 @@
 
   // -------------------------------------------------------------- rendering
 
+  // Returns the section of each platform's newest release, by platform.
   function render(releases) {
     const table = byId('versions');
     const list = byId('releases');
+    const newest = new Map();
     table.replaceChildren();
     list.replaceChildren();
 
     if (!releases.length) {
       table.append(el('tr', { class: 'status' }, el('td', { colspan: '2' }, 'No releases yet.')));
-      return;
+      return newest;
     }
 
-    const hasLatest = new Set();
     releases.forEach((r, i) => {
-      const latest = !hasLatest.has(r.platform);
-      hasLatest.add(r.platform);
+      const latest = !newest.has(r.platform);
       const older = i >= VISIBLE;
       const title = `${r.version} (${r.platform})`;
 
@@ -240,6 +281,7 @@
         row.hidden = true;
         section.hidden = true;
       }
+      if (latest) newest.set(r.platform, section);
       table.append(row);
       list.append(section);
     });
@@ -247,6 +289,7 @@
     const more = byId('showmore');
     more.hidden = releases.length <= VISIBLE;
     more.onclick = () => setExpanded(more.getAttribute('aria-expanded') !== 'true');
+    return newest;
   }
 
   function downloadLine(r, latest) {
@@ -299,6 +342,93 @@
     root.classList.remove('jump');
   }
 
+  // --------------------------------------------------------- supported apps
+  //
+  // "Works with your software", as busoaudio.com shows it: one row for each
+  // tier, in the order of the file, with the tier's apps in the order of the
+  // file. A tier with no apps is left out, except the universal one, which
+  // covers every app. A click on an app shows what BUSOIO does in it. Every
+  // text from the file goes on the page as text, never as HTML.
+
+  const SHOWN = new Set(['daw', 'mixer', 'controller']);        // as busoaudio.com: no browsers
+  const TIER_COLORS = new Set(['advanced', 'enhanced', 'basic']);  // styles.css has a colour for each
+
+  function showAppList(section, src, data) {
+    const apps = data.daws.filter((app) => app && isText(app.name) && SHOWN.has(app.category));
+    let open = null;   // the button and panel of the one app whose details show
+
+    const rows = [];
+    data.tiers.forEach((tier, t) => {
+      if (!tier || !isText(tier.label)) return;
+      const universal = tier.universal === true;
+      const mine = apps.filter((app) => app.tier === tier.id);
+      if (!mine.length && !universal) return;
+
+      const panel = el('div', { class: 'panel', id: `${section.id}-apps-${t}` });
+      panel.hidden = true;
+      const tag = (name, cls, details) => {
+        const button = el('button',
+          { type: 'button', class: cls, 'aria-expanded': 'false', 'aria-controls': panel.id }, name);
+        button.onclick = () => {
+          const same = open && open.button === button;
+          if (open) {
+            open.button.setAttribute('aria-expanded', 'false');
+            open.panel.hidden = true;
+            open = null;
+          }
+          if (same) return;
+          panel.replaceChildren(...details().filter((node) => node));
+          panel.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+          open = { button, panel };
+        };
+        return el('li', {}, button);
+      };
+
+      const tags = el('ul', { class: 'tags', 'aria-label': `${tier.label} applications` });
+      if (universal) {
+        tags.append(tag(src.everyApp, 'every', () => [
+          el('p', { class: 'who' }, el('strong', {}, src.everyApp)),
+          isText(tier.description) ? el('p', { class: 'about' }, tier.description) : null,
+          controlsList(tier.features),
+        ]));
+      }
+      for (const app of mine) {
+        tags.append(tag(app.name, 'app', () => [
+          el('p', { class: 'who' },
+            el('strong', {}, app.name),
+            isText(app.vendor) ? el('span', {}, ` · ${app.vendor}`) : null),
+          controlsList(app.controls),
+          isText(app.note) ? el('p', { class: 'note' }, app.note) : null,
+        ]));
+      }
+
+      const row = el('div', { class: 'tier' },
+        el('div', { class: 'level' },
+          el('h4', {}, tier.label),
+          isText(tier.summary) ? el('p', {}, tier.summary) : null),
+        tags,
+        panel);
+      if (TIER_COLORS.has(tier.id)) row.dataset.tier = tier.id;
+      rows.push(row);
+    });
+    if (!rows.length) return;
+
+    const updated = dayOf(data.generated);
+    section.querySelector('.notes').after(el('div', { class: 'apps' },
+      el('h3', {}, 'Works with your software'),
+      el('div', { class: 'tiers' }, ...rows),
+      updated ? el('p', { class: 'updated' }, 'Updated ', when(updated)) : null));
+  }
+
+  // An app's controls or a tier's features: each a title and a detail.
+  function controlsList(items) {
+    const shown = (Array.isArray(items) ? items : []).filter((item) => item && isText(item.title));
+    if (!shown.length) return null;
+    return el('ul', { class: 'controls' }, ...shown.map((item) =>
+      el('li', {}, el('strong', {}, item.title), isText(item.detail) ? ` ${item.detail}` : null)));
+  }
+
   // ----------------------------------------------------------------- helpers
 
   function byId(id) {
@@ -324,6 +454,16 @@
 
   function isHttps(url) {
     return typeof url === 'string' && /^https:\/\//i.test(url);
+  }
+
+  function isText(value) {
+    return typeof value === 'string' && value.trim() !== '';
+  }
+
+  // A day written as 2026-11-07, or null.
+  function dayOf(text) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(text) ? new Date(text) : null;
+    return date && !Number.isNaN(date.getTime()) ? date : null;
   }
 
   // The changelog section pasted into a release may start with its own
