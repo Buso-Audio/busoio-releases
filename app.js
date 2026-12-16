@@ -18,11 +18,12 @@
  * - Release bodies are Markdown, turned into HTML by the small renderer at the
  *   bottom. It escapes everything first and only ever emits a fixed set of
  *   tags, so a release body can't inject markup or script.
- * - Supported apps. The newest release of each platform also shows "Works
- *   with your software", read from the same daw-support.json as busoaudio.com,
- *   so the two always list the same apps. The file holds only the current
- *   list, not one per release, so older releases show none. A file that can't
- *   be read leaves its platform without a list, and nothing else changes.
+ * - Supported apps. The Supported apps tab lists them for each platform, read
+ *   from the same daw-support.json as "Works with your software" on
+ *   busoaudio.com, so the two always list the same apps. The file holds only
+ *   the current list, not one per release, so it has a tab of its own, and the
+ *   newest release of each platform links to it. A file that can't be read
+ *   leaves its platform out of the tab, and nothing else changes.
  */
 'use strict';
 
@@ -62,11 +63,32 @@
   // ---------------------------------------------------------------- loading
 
   async function main() {
-    const appLists = SOURCES.map((src) => loadAppList(src));   // at the same time as the releases
+    byId('tabs').hidden = false;   // hidden in the HTML: without this script they can't work
+    showTab(isApps(hashId()));
+    // The supported-apps lists load at the same time as the releases and fill
+    // their tab as soon as both are in.
+    const apps = Promise.all(SOURCES.map((src) => loadAppList(src))).then(showAppLists);
+    const newest = await showReleases();
+
+    // The newest release of each platform with a list links to it. The jump to
+    // a linked version or platform waits for the lists: they usually arrive
+    // with the releases, and then nothing can push the target down after it.
+    for (const src of await apps) {
+      const section = newest.get(src.platform);
+      if (section) {
+        section.append(el('p', { class: 'also' }, el('a', { href: `#${appsId(src)}` }, 'See supported apps')));
+      }
+    }
+    follow(true);
+  }
+
+  // Both repos' releases on the page. Returns the section of each platform's
+  // newest release, by platform.
+  async function showReleases() {
     const results = await Promise.all(SOURCES.map((src) => load(src).catch(() => null)));
     if (results.every((res) => res === null)) {
       renderFailure();
-      return;
+      return new Map();
     }
 
     let releases = [];
@@ -89,15 +111,7 @@
 
     const newest = render(releases);
     if (asOf) showAsOf(asOf);
-
-    // The releases don't wait for the lists, but the jump to a linked version
-    // does: a list added above that version afterwards would push it down.
-    // The lists usually arrive with the releases.
-    (await Promise.all(appLists)).forEach((data, i) => {
-      const section = newest.get(SOURCES[i].platform);
-      if (data && section) showAppList(section, SOURCES[i], data);
-    });
-    revealHash(true);
+    return newest;
   }
 
   // One repo's releases: from the cache if it is under an hour old, else from
@@ -324,36 +338,114 @@
     more.textContent = open ? 'Show fewer versions' : 'Show older versions';
   }
 
-  // A link straight to a version (#macos-2.3.2) has to work even though the
-  // sections only exist once the releases have loaded, and even when the
-  // version is one of the older ones that start hidden.
-  function revealHash(onLoad) {
-    let id = '';
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
-    const target = id && document.getElementById(id);
-    if (!target || !target.classList.contains('rel')) return;
-    if (!onLoad && !target.hidden) return;   // the browser has already scrolled to it
-    if (target.hidden) setExpanded(true);
-    // On load, jump straight there as the browser would have, had the section
-    // existed yet. Smooth scrolling stalls in a tab opened in the background.
+  // ------------------------------------------------------------------- tabs
+  //
+  // The address says what shows: #supported-apps the Supported apps tab,
+  // #supported-apps-windows that tab at one platform, anything else the release
+  // notes, at the version it names (#macos-2.3.2) if it names one. A link
+  // straight to a version or platform has to work even though the sections
+  // only exist once their data has loaded, and even when the version is one of
+  // the older ones that start hidden.
+
+  const APPS = 'supported-apps';
+
+  function follow(onLoad) {
+    const id = hashId();
+    const apps = isApps(id);
+    const switched = showTab(apps);
+    const back = history.state && history.state.y;   // see remember()
+    let target = id && document.getElementById(id);
+    if (!onLoad && switched && Number.isFinite(back)) {
+      target = null;   // back where a link to the other tab was followed
+    } else if (target && target.classList.contains('rel')) {
+      if (!onLoad && !switched && !target.hidden) return;   // the browser has already scrolled to it
+      if (target.hidden) setExpanded(true);
+    } else if (target && target.classList.contains('platform')) {
+      if (!onLoad && !switched) return;                     // the browser has already scrolled to it
+    } else if (apps || id === 'release-notes') {
+      // A tab: bring the tabs into sight on load, or when the tab has just
+      // changed while they were out of sight above.
+      target = byId('tabs');
+      if (!onLoad && (!switched || target.getBoundingClientRect().top >= 0)) return;
+    } else {
+      return;
+    }
+    // Jump straight there on load, as the browser would have had the section
+    // existed yet, and when the tab has just changed under the reader. Smooth
+    // scrolling stalls in a tab opened in the background.
     const root = document.documentElement;
-    if (onLoad) root.classList.add('jump');
-    target.scrollIntoView({ block: 'start' });
+    if (onLoad || switched) root.classList.add('jump');
+    if (target) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, back);
     root.classList.remove('jump');
+    // The link that led here is gone with the release notes: keep the keyboard here.
+    if (!onLoad && target && target.classList.contains('platform')) target.focus({ preventScroll: true });
+  }
+
+  // A link to the other tab first notes where the reader is, so Back can
+  // return them there. The browser can't: when it scrolls back, the page is
+  // still the other tab's, and often shorter.
+  function remember(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && isApps(link.hash.slice(1)) === byId('apps-view').hidden) history.replaceState({ y: scrollY }, '');
+  }
+
+  // Shows the supported apps or the release notes. Returns whether that changed.
+  function showTab(apps) {
+    const appsView = byId('apps-view');
+    if (appsView.hidden === !apps) return false;
+    appsView.hidden = !apps;
+    byId('notes-view').hidden = apps;
+    for (const tab of byId('tabs').querySelectorAll('a')) {
+      if ((tab.hash === `#${APPS}`) === apps) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    return true;
+  }
+
+  function hashId() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ''; }   // broken: as if none
+  }
+
+  function isApps(id) {
+    return id === APPS || id.startsWith(`${APPS}-`);
+  }
+
+  // Where a platform's list is: #supported-apps-macos.
+  function appsId(src) {
+    return `${APPS}-${src.platform.toLowerCase()}`;
   }
 
   // --------------------------------------------------------- supported apps
   //
-  // "Works with your software", as busoaudio.com shows it: one row for each
-  // tier, in the order of the file, with the tier's apps in the order of the
-  // file. A tier with no apps is left out, except the universal one, which
-  // covers every app. A click on an app shows what BUSOIO does in it. Every
-  // text from the file goes on the page as text, never as HTML.
+  // The Supported apps tab: for each platform, the list as busoaudio.com shows
+  // it in "Works with your software". One row for each tier, in the order of
+  // the file, with the tier's apps in the order of the file. A tier with no
+  // apps is left out, except the universal one, which covers every app. A
+  // click on an app shows what BUSOIO does in it. Every text from the file
+  // goes on the page as text, never as HTML.
 
   const SHOWN = new Set(['daw', 'mixer', 'controller']);        // as busoaudio.com: no browsers
   const TIER_COLORS = new Set(['advanced', 'enhanced', 'basic']);  // styles.css has a colour for each
 
-  function showAppList(section, src, data) {
+  // Fills the tab, one section per platform that has a list. Returns the
+  // sources of those platforms.
+  function showAppLists(lists) {
+    const shown = [];
+    const sections = [];
+    SOURCES.forEach((src, i) => {
+      const section = lists[i] && appList(src, lists[i]);
+      if (section) {
+        shown.push(src);
+        sections.push(section);
+      }
+    });
+    byId('apps-view').replaceChildren(...(sections.length ? sections
+      : [el('p', { class: 'status' }, 'The supported apps couldn’t be loaded just now.')]));
+    return shown;
+  }
+
+  function appList(src, data) {
     const apps = data.daws.filter((app) => app && isText(app.name) && SHOWN.has(app.category));
     let open = null;   // the button and panel of the one app whose details show
 
@@ -364,7 +456,7 @@
       const mine = apps.filter((app) => app.tier === tier.id);
       if (!mine.length && !universal) return;
 
-      const panel = el('div', { class: 'panel', id: `${section.id}-apps-${t}` });
+      const panel = el('div', { class: 'panel', id: `${appsId(src)}-${t}` });
       panel.hidden = true;
       const tag = (name, cls, details) => {
         const button = el('button',
@@ -405,20 +497,20 @@
 
       const row = el('div', { class: 'tier' },
         el('div', { class: 'level' },
-          el('h4', {}, tier.label),
+          el('h3', {}, tier.label),
           isText(tier.summary) ? el('p', {}, tier.summary) : null),
         tags,
         panel);
       if (TIER_COLORS.has(tier.id)) row.dataset.tier = tier.id;
       rows.push(row);
     });
-    if (!rows.length) return;
+    if (!rows.length) return null;
 
     const updated = dayOf(data.generated);
-    section.querySelector('.notes').after(el('div', { class: 'apps' },
-      el('h3', {}, 'Works with your software'),
+    return el('section', { class: 'platform', id: appsId(src), tabindex: '-1', 'aria-labelledby': `${appsId(src)}-title` },
+      el('h2', { id: `${appsId(src)}-title` }, src.platform),
       el('div', { class: 'tiers' }, ...rows),
-      updated ? el('p', { class: 'updated' }, 'Updated ', when(updated)) : null));
+      updated ? el('p', { class: 'updated' }, 'Updated ', when(updated)) : null);
   }
 
   // An app's controls or a tier's features: each a title and a detail.
@@ -566,7 +658,8 @@
 
   // ------------------------------------------------------------------- start
 
-  window.addEventListener('hashchange', () => revealHash(false));
+  window.addEventListener('hashchange', () => follow(false));
+  document.addEventListener('click', remember);
   main().catch((err) => {
     console.error('BUSOIO release notes:', err);
     renderFailure();

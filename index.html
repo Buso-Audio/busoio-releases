@@ -38,18 +38,29 @@
   </div>
 
   <main>
-    <section class="index" aria-label="Versions">
-      <table>
-        <thead><tr><th scope="col">Version</th><th scope="col">Release date</th></tr></thead>
-        <tbody id="versions">
-          <tr class="status"><td colspan="2">Loading releases…</td></tr>
-        </tbody>
-      </table>
-      <button class="showmore" id="showmore" type="button" aria-expanded="false" hidden>Show older versions</button>
-      <p class="source" id="source" hidden></p>
-    </section>
+    <nav class="tabs" id="tabs" aria-label="Sections" hidden>
+      <a href="#release-notes" aria-current="page">Release notes</a>
+      <a href="#supported-apps">Supported apps</a>
+    </nav>
 
-    <section class="releases" id="releases" aria-label="Release notes"></section>
+    <div id="notes-view">
+      <section class="index" aria-label="Versions">
+        <table>
+          <thead><tr><th scope="col">Version</th><th scope="col">Release date</th></tr></thead>
+          <tbody id="versions">
+            <tr class="status"><td colspan="2">Loading releases…</td></tr>
+          </tbody>
+        </table>
+        <button class="showmore" id="showmore" type="button" aria-expanded="false" hidden>Show older versions</button>
+        <p class="source" id="source" hidden></p>
+      </section>
+
+      <section class="releases" id="releases" aria-label="Release notes"></section>
+    </div>
+
+    <section class="supported" id="apps-view" aria-label="Supported apps" hidden>
+      <p class="status">Loading the supported apps…</p>
+    </section>
 
     <noscript>
       <p class="fallback">This page needs JavaScript to list the releases. They are also on GitHub:

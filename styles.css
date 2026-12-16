@@ -75,9 +75,20 @@ a:focus-visible, button:focus-visible {
   background: radial-gradient(118% 100% at 50% 50%, transparent 54%, rgba(21, 21, 21, 0.6) 88%, rgba(21, 21, 21, 0.95) 100%);
 }
 
+/* ---------- tabs ---------- */
+
+.tabs { display: flex; gap: 28px; margin-top: 40px; border-bottom: 1px solid var(--rule); }
+.tabs a {
+  margin-bottom: -1px; padding: 0 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-3); text-decoration: none; font-size: 15px;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { border-bottom-color: var(--ink); color: var(--ink); }
+
 /* ---------- version table ---------- */
 
-.index { padding-top: 40px; }
+.index { padding-top: 28px; }
 
 table { width: 100%; border-collapse: collapse; }
 th {
@@ -131,7 +142,7 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .rel h2 { font-size: 24px; }
 .rel .date { margin: 6px 0 0; font-size: 14px; color: var(--ink-3); }
 
-.notes h3, .apps h3 {
+.notes h3 {
   margin: 28px 0 12px;
   font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-3);
@@ -163,8 +174,18 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .rel .dl { margin: 22px 0 0; font-size: 14.5px; color: var(--ink-3); }
 .rel .dl a { color: var(--ink); text-underline-offset: 4px; }
 .rel .dl .file { white-space: nowrap; }
+.rel .also { margin: 10px 0 0; font-size: 14.5px; }
+.rel .also a { color: var(--ink-3); text-underline-offset: 4px; }
+.rel .also a:hover { color: var(--ink); }
 
-/* ---------- supported apps, in the newest release of each platform ---------- */
+/* ---------- the Supported apps tab ---------- */
+
+.supported { padding-bottom: 72px; }
+.supported .status { margin: 28px 0 0; font-size: 15px; color: var(--ink-3); }
+.platform { padding-top: 34px; }
+.platform + .platform { margin-top: 40px; border-top: 1px solid var(--rule); }
+.platform:focus { outline: none; }   /* focused only to keep the keyboard's place */
+.platform h2 { margin-bottom: 18px; font-size: 24px; }
 
 .tiers { border-top: 1px solid var(--row); }
 .tier {
@@ -178,12 +199,12 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .tier[data-tier="enhanced"] { --tier: #6fa8e8; }
 .tier[data-tier="basic"] { --tier: rgba(255, 255, 255, 0.5); }
 
-.level h4 {
+.level h3 {
   display: flex; align-items: center; gap: 9px;
   margin: 0;
   font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink);
 }
-.level h4::before {
+.level h3::before {
   content: ""; flex: none;
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--tier);
@@ -238,7 +259,7 @@ tr.status td { text-align: left; color: var(--ink-3); }
 .controls strong { display: block; color: var(--ink); font-weight: 600; }
 .panel .note { margin-top: 12px; color: var(--ink-3); }
 
-.apps .updated { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.platform .updated { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-3); }
 
 /* ---------- footer ---------- */
 
@@ -262,13 +283,16 @@ footer nav { display: flex; gap: 20px; }
   .pagehead .mark { height: 34px; }
   .pagehead h1 { font-size: 22px; }
   .hero { aspect-ratio: 3 / 2; border-radius: 10px; }
-  .index { padding-top: 28px; }
+  .tabs { gap: 24px; margin-top: 28px; }
+  .index { padding-top: 22px; }
   th { padding: 12px 10px; }
   td { padding: 13px 10px; font-size: 14.5px; }
   .name { column-gap: 8px; }
   .releases { padding: 40px 0 56px; }
   .rel { padding: 32px 0; }
-  .rel h2 { font-size: 21px; }
+  .rel h2, .platform h2 { font-size: 21px; }
+  .platform { padding-top: 28px; }
+  .platform + .platform { margin-top: 32px; }
   .tier { grid-template-columns: 1fr; padding: 14px 0; }
   .tags button { padding: 8px 13px; }
   .panel { grid-column: 1; padding: 12px 14px 14px; }
