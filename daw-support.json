@@ -1,7 +1,7 @@
 {
   "schema": 6,
-  "generated": "2026-12-16",
-  "driverVersion": "0.1.17",
+  "generated": "2026-12-25",
+  "driverVersion": "0.2.0",
   "tiers": [
     {
       "id": "advanced",
@@ -107,6 +107,28 @@
         {
           "title": "Everyday touch",
           "detail": "Tap, double tap, drag and hold for a right-click in supported areas."
+        }
+      ]
+    },
+    {
+      "key": "FlStudio",
+      "name": "FL Studio",
+      "vendor": "Image-Line",
+      "category": "daw",
+      "tier": "enhanced",
+      "note": null,
+      "controls": [
+        {
+          "title": "Multi-fader control",
+          "detail": "Move multiple supported mixer faders together, one finger per fader."
+        },
+        {
+          "title": "Knob control",
+          "detail": "Adjust supported knobs by dragging them vertically."
+        },
+        {
+          "title": "Pinch to zoom",
+          "detail": "Pinch vertically to change track height in supported views."
         }
       ]
     },
