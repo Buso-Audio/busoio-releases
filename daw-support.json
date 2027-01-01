@@ -1,7 +1,7 @@
 {
   "schema": 6,
-  "generated": "2026-12-25",
-  "driverVersion": "0.2.0",
+  "generated": "2027-01-01",
+  "driverVersion": "0.2.1",
   "tiers": [
     {
       "id": "advanced",
@@ -115,7 +115,7 @@
       "name": "FL Studio",
       "vendor": "Image-Line",
       "category": "daw",
-      "tier": "enhanced",
+      "tier": "advanced",
       "note": null,
       "controls": [
         {
